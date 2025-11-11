@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import departmentRoutes from "./router/departmentRoutes.js";
+import { connectDB } from "./config/database.js";
 
 const app = express();
 
@@ -15,11 +16,15 @@ app.use("/api/v1/departments", departmentRoutes);
 app.get("/health", (req, res) => {
   res.json({ status: "ok", service: "department-service" });
 });
+app.get("/", (req, res) => {
+    res.send("Department microservice funcionando correctamente");
+});
 
 // Puerto del servicio
 const PORT = process.env.PORT || 3000;
 
 // Iniciar servidor
-app.listen(PORT, () => {
+app.listen(PORT, async () => {
   console.log(`Department Service running on port ${PORT}`);
+    await connectDB();
 });

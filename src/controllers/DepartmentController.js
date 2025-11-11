@@ -84,7 +84,7 @@ export const findOrCreateDepartment = async (req, res) => {
     });
 
   } catch (error) {
-    console.error("❌ Error en findOrCreateDepartment:", error);
+    console.error("Error en findOrCreateDepartment:", error);
     return res.status(500).json({
       message: "Error interno al buscar o crear departamento",
       error: error.message,
